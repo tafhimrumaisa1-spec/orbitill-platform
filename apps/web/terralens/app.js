@@ -7,6 +7,7 @@
  */
 
 import * as api from "./api.js";
+import { loadPlotContext } from '../plot-context.js';
 import { createMapView } from "./map.js";
 import { createAtlas } from "./fallback.js";
 import {
@@ -59,6 +60,7 @@ const state = {
   region: null,
   locale: "en",
   layerId: null,
+  layerOpacity: 0.75,
   date: null,
   grids: true,
   pilots: true,
@@ -1221,7 +1223,10 @@ function selectLayer(layerId) {
 function applyLayer({ announce = false } = {}) {
   const layer = currentLayer();
   if (state.kind === "map" && state.view) {
-    if (layer && layer.gibsLayer) state.view.setLayer(layer, state.date || latestFor(layer));
+    if (layer && layer.gibsLayer) {
+      state.view.setLayer(layer, state.date || latestFor(layer));
+      if (state.view.setLayerOpacity) state.view.setLayerOpacity(state.layerOpacity);
+    }
     else state.view.setLayer(null);
   }
   renderDateRow();
@@ -1772,6 +1777,11 @@ function bindChrome() {
     if (event.target.name !== "env-layer") return;
     selectLayer(event.target.value);
   });
+  $("layer-opacity").addEventListener("input", (event) => {
+    state.layerOpacity = Number(event.target.value) / 100;
+    $("opacity-value").textContent = `${event.target.value}%`;
+    if (state.kind === "map" && state.view?.setLayerOpacity) state.view.setLayerOpacity(state.layerOpacity);
+  });
   $("base-layer-list").addEventListener("change", (event) => {
     if (event.target.name !== "base-layer") return;
     const detail = BOUNDARY_DETAIL[event.target.value];
@@ -1907,6 +1917,7 @@ async function loadReferenceData() {
 }
 
 async function init() {
+  const incomingPlot = new URLSearchParams(location.search).get('plot') === '1' ? loadPlotContext() : null;
   const url = readUrl();
   state.static = url.static;
   state.lat = url.lat !== null ? url.lat : DEFAULT_POINT.lat;
@@ -1948,6 +1959,17 @@ async function init() {
 
   if (url.geometry) {
     await postField({ geometry: url.geometry }, { quiet: true });
+  }
+  if (incomingPlot) {
+    const plot = incomingPlot;
+    if (plot) {
+      await postField({ geometry: plot.geometry }, { quiet: true });
+      const home = document.querySelector('.orbitill-home');
+      if (home) { home.href = '../plot.html'; home.textContent = 'Return to Command Center'; }
+      document.body.classList.add('plot-mode');
+      showTab('layers', { sync: false });
+      if (state.view?.setLayerOpacity) state.view.setLayerOpacity(state.layerOpacity);
+    }
   }
 
   syncUrl();

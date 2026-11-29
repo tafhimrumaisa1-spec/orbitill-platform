@@ -16,3 +16,4 @@ apps/web/assets/usa-story-v1.png
 *.log
 .DS_Store
 Thumbs.db
+.local-python/

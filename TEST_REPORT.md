@@ -40,3 +40,14 @@ JavaScript syntax checks passed for `planner.js`, `app.js` and `bangladesh.js`.
 ## Release interpretation
 
 The tested vertical slice is suitable for a conditional research demonstration. It is not a validated advisory system, and the unresolved calendar/soil/economics limitations in `SCIENTIFIC_LIMITATIONS.md` remain release-visible.
+
+## Workstream 01B completion run — 2026-11-29
+
+- Platform Python suite: **23 passed**.
+- Platform Node suite: **6 passed**.
+- `apps/web/plot.js` syntax check: passed.
+- Live locations: Barind (Bangladesh), Iowa (USA) and Kenya. Open-Meteo weather and NASA POWER 1991–2020 climate retrieval completed for all three; the ten-crop climate screen completed for all three.
+- SoilGrids WCS: Barind surface pH and organic carbon returned decoded estimates; the provider returned intermittent GDAL raster-read errors for several texture/bulk-density coverages. The API preserved those properties as unavailable and the crop screen continued with climate evidence.
+- NASA GIBS: HTTP 200 PNG tiles verified for IMERG precipitation, SMAP L4 root-zone moisture, MODIS Terra NDVI and SRTM terrain.
+- Browser: saved polygon Command Center, seven-day outlook, today/tomorrow, error fallback, TerraLens polygon transfer, plot-mode return link, scientific layer legend and opacity control verified. Desktop and 390 × 844 mobile layouts were inspected.
+- No commit, push or deployment was performed.

@@ -487,7 +487,7 @@ export async function createMapView(container, handlers = {}) {
         type: "raster",
         source: RASTER_ID,
         paint: {
-          "raster-opacity": 0.9,
+          "raster-opacity": 0.75,
           "raster-resampling": layer.group === "imagery" ? "nearest" : "linear",
           "raster-fade-duration": 0,
         },
@@ -530,6 +530,11 @@ export async function createMapView(container, handlers = {}) {
       },
     }));
     map.getSource("grids").setData(featureCollection(features));
+  }
+
+  function setLayerOpacity(value) {
+    const opacity = Math.max(0.2, Math.min(1, Number(value) || 0.75));
+    if (map.getLayer(RASTER_ID)) map.setPaintProperty(RASTER_ID, "raster-opacity", opacity);
   }
 
   function colorForGrid(name) {
@@ -733,6 +738,7 @@ export async function createMapView(container, handlers = {}) {
     },
     setProfile,
     setLayer,
+    setLayerOpacity,
     setGrids,
     setField,
     setPilots,

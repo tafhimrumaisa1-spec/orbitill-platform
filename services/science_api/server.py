@@ -11,6 +11,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from .demo_compare import compare_barind_demo
+from . import global_environment
+from .agricultural_insights import agricultural_insights
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -29,6 +31,30 @@ class Handler(TerraLensHandler):
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
+        if path in ('/api/environment/weather', '/api/environment/climate', '/api/environment/soil', '/api/environment/crops', '/api/places'):
+            query = parse_qs(parsed.query)
+            try:
+                if path == '/api/places':
+                    result = global_environment.search(query.get('q', [''])[0])
+                else:
+                    lat, lon = global_environment.coordinates(query.get('lat', [''])[0], query.get('lon', [''])[0])
+                    providers = {
+                        '/api/environment/weather': global_environment.weather,
+                        '/api/environment/climate': global_environment.climate,
+                        '/api/environment/soil': global_environment.soil,
+                        '/api/environment/crops': global_environment.crops,
+                    }
+                    provider = providers[path]
+                    result = provider(lat, lon)
+                    if path.endswith('/weather'):
+                        plot_id = str(query.get('plotId', [f'coordinate:{lat:g},{lon:g}'])[0])[:160]
+                        result['insights'] = agricultural_insights(result, plot_id)
+                self._json(200, result)
+            except (ValueError, TypeError) as exc:
+                self._json(400, {'status': 'failed', 'message': str(exc)})
+            except Exception:
+                self._json(503, {'status': 'unavailable', 'message': 'The environmental provider could not be reached. Retry this source; other sources can continue.'})
+            return
         if path == "/api/health":
             self._json(200, {"status": "ok", "service": "orbitill-integration", "version": "0.2.0"})
             return

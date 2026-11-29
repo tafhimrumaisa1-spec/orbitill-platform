@@ -6,6 +6,9 @@ Updated 2026-11-15. This is a release register, not legal advice. Recheck every 
 | --- | --- | --- | --- | --- |
 | NASA POWER daily data | Barind and Iowa environmental series | https://power.larc.nasa.gov/ | NASA open-data terms; cite NASA POWER | Integrated with dates, units and grid support |
 | NASA POWER methodology | Interpretation and limitations | https://power.larc.nasa.gov/docs/methodology/ | NASA public documentation | Directly linked in product |
+| Open-Meteo forecast API | Current conditions, recent model values, seven-day forecast and FAO reference ET | https://open-meteo.com/en/docs | CC BY 4.0; attribution required | Gridded/model context, not a farm sensor or official warning |
+| ISRIC SoilGrids 2.0 WCS | Modelled surface pH, texture fractions, organic carbon and bulk density | https://docs.isric.org/globaldata/soilgrids/ | CC BY 4.0; cite ISRIC SoilGrids | 250 m predictions at 0–5 cm with relative uncertainty; provider currently returns intermittent raster errors for some texture layers |
+| FAO ECOCROP | Environmental envelopes for the ten-crop compatibility screen | https://www.fao.org/geospatial/data-and-tools/data-portals/ecocrop/ | FAO database/public documentation; attribution required | Legacy environmental ranges; screening only, not yield or local suitability validation |
 | FAO Irrigation and Drainage Paper 56 | ET0, Kc, crop-water coefficients and reference stage analogues | https://www.fao.org/4/x0490e/x0490e00.htm | FAO publication; attribution required | Reference method, not local validation |
 | Bangladesh Bank July 2026 report | Agricultural-employment context | https://www.bb.org.bd/pub/monthly/agri_nonfarm/publication%20july%202026.pdf | Public institutional report | Bangladesh page cites report and date |
 | FAO/GIEWS Bangladesh brief, 4 Sep 2026 | Cereal imports and IPC context | https://cb.apps.fao.org/country/BGD/pdf/BGD.pdf | FAO public report; attribution required | Bangladesh page cites exact pages |
@@ -37,3 +40,4 @@ ORBITILL integration code is prepared under Apache License 2.0 in `LICENSE`, sub
 2. Preserve NASA/FAO/World Bank/geoBoundaries attribution and avoid suggesting endorsement.
 3. Run a final secret, EXIF, PII and dependency-license scan.
 4. Confirm the participant has authority to release all agent-delivered module code under Apache-2.0; the original RootShift and SoilBrain delivery metadata identified those packages as `UNLICENSED`.
+5. Recheck SoilGrids WCS availability before a live demonstration and retain the climate-only fallback when a property raster fails.
