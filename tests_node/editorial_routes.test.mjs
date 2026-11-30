@@ -26,5 +26,5 @@ test('audited status language distinguishes integrated and unavailable capabilit
   assert.match(router, /NASA POWER/);
   assert.match(router, /verified offline/);
   assert.match(router, /TerraLens:'Integrated region explorer; 175 routing, geometry, API and provenance tests pass/);
-  assert.match(router, /conversational runtime is not included/);
+  assert.match(router, /bounded scientific tool calls/);
 });

@@ -17,7 +17,7 @@ from pathlib import Path
 from .errors import PlanetScaleDownloadRefused
 from .schemas import Insufficiency, InsufficiencyCode
 
-USER_AGENT = "ORBITILL-EarthSync-EvidenceFusion/0.1 (NASA Space Apps 2026 research prototype)"
+USER_AGENT = "ORBITILL-EarthSync-EvidenceFusion/0.1 (independent research project)"
 SECRET_ENV_VARS = ("EARTHDATA_TOKEN", "EARTHDATA_PASSWORD", "NASS_API_KEY", "OPENET_API_KEY", "CDSAPI_KEY", "AMS_API_KEY")
 
 _BEARER = re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._\-]+")

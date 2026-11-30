@@ -4,7 +4,7 @@
 
 const EN = {
   // chrome
-  eyebrow: "NASA Space Apps · ORBITILL / RootShift",
+  eyebrow: "ORBITILL / ROOTSHIFT · PLANETARY FIELD INTELLIGENCE",
   headline: "Read the ground.<br><em>Know the limits.</em>",
   lede: "A regional lens on real geography. Boundaries, NASA products and their native footprints — with the evidence that is missing said out loud.",
   pilots: "Pilot regions",

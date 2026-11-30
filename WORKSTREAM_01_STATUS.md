@@ -24,8 +24,8 @@ Status: incomplete; not approved for push or deployment.
 
 ## Reference investigation and reuse register
 
-Reference cloned separately to `C:\ORBITILL\reference-home-grown` from https://github.com/alinausova/nasa-space-apps-2025-home-grown.
-Inspected package manifest, place-search implementation, climate retrieval and Landsat module. It uses Svelte/Mapbox and a heavier geospatial Python Landsat stack. No top-level LICENSE was found in the checkout; copyright/release terms, PR 39, full dependency licensing and contribution history remain unverified. No reference source code, imagery or branding has been copied. New implementation is independently authored using ORBITILL's vendored MapLibre and existing field validator.
+An external agriculture prototype was cloned separately to `C:\ORBITILL\reference-home-grown` for implementation research.
+Its package manifest, place-search implementation, climate retrieval and Landsat module were inspected. It uses Svelte/Mapbox and a heavier geospatial Python Landsat stack. No top-level LICENSE was found in the checkout; copyright/release terms, PR 39, full dependency licensing and contribution history remain unverified. No reference source code, imagery or branding has been copied. New implementation is independently authored using ORBITILL's vendored MapLibre and existing field validator.
 
 ## Sources and methodology
 

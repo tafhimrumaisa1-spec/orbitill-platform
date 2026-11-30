@@ -1,6 +1,6 @@
 # ORBITILL: RootShift — Exploring Agricultural Futures with NASA Earth Observations
 
-ORBITILL is a NASA Space Apps Challenge 2026 project that explores how Earth observations, regional agronomy and farmer-defined constraints can support more transparent conversations about future cropping strategies. It combines a global capability explorer with distinct Bangladesh and United States research experiences, while refusing to present one regional model as universally valid.
+ORBITILL is an independent agricultural intelligence project that explores how Earth observations, regional agronomy and farmer-defined constraints can support more transparent conversations about future cropping strategies. It combines a global capability explorer with distinct Bangladesh and United States research experiences, while refusing to present one regional model as universally valid.
 
 The first working scientific demonstration focuses on the Barind/Rajshahi context in Bangladesh. It uses verified offline NASA POWER daily weather data to compare the water implications of an existing crop pathway with two alternatives. Changing the rainfall multiplier or seasonal irrigation allowance triggers a real recomputation and a new model-run identity. Every displayed result retains its evidence, assumptions and limitations.
 
@@ -92,8 +92,8 @@ The vendored runtime packages are added automatically. The latest recorded audit
 
 NASA POWER observations, retrieval metadata and transformation boundaries are documented in [DATA_PROVENANCE.md](DATA_PROVENANCE.md). Scientific sources, boundary datasets, generated editorial illustrations, fonts and MapLibre licensing are registered in [SOURCES_AND_LICENSES.md](SOURCES_AND_LICENSES.md).
 
-Project-authored code is released under the [Apache License 2.0](LICENSE). Bundled third-party assets retain their respective licenses and attribution. ORBITILL is an independent NASA Space Apps Challenge project and does not imply endorsement by NASA or any cited institution.
+Project-authored code is released under the [Apache License 2.0](LICENSE). Bundled third-party assets retain their respective licenses and attribution. ORBITILL is an independent research project and does not imply endorsement by NASA or any cited institution.
 
 ## Release and deployment
 
-The repository includes a Vercel Python entry point and static-site configuration. See [DEPLOYMENT.md](DEPLOYMENT.md) for the GitHub/Vercel release procedure. Publication and final NASA submission remain participant-controlled actions.
+The repository includes a Vercel Python entry point and static-site configuration. See [DEPLOYMENT.md](DEPLOYMENT.md) for the GitHub/Vercel release procedure. Publication and major project releases remain participant-controlled actions.

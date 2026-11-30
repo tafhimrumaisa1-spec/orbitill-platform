@@ -1,6 +1,6 @@
-# NASA Space Apps submission draft
+# ORBITILL project overview draft
 
-This is editable copy. Character-limit fitting and final submission require the participant’s form details and approval.
+This is editable project copy. Character-limit fitting for any publication requires the participant’s form details and approval.
 
 ## Project
 
