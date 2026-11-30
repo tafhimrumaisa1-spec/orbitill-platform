@@ -69,4 +69,5 @@ test('plot workspace keeps the Command Center summary separate from module navig
   assert.match(plot, /id="command-center-overview"[\s\S]*id="conditions"[\s\S]*id="tomorrow"[\s\S]*id="checks"[\s\S]*id="fieldpilot"[\s\S]*id="fieldpilot-mount"/);
   assert.match(fieldpilot, /orbitill\.fieldpilot\.v2\./);
   assert.match(fieldpilot, /cleanAssistantText/);
+  assert.match(fieldpilot, /assistantAnswerNode/);
 });

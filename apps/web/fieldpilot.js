@@ -35,10 +35,26 @@ function cleanAssistantText(content) {
     .replace(/\n{3,}/g, '\n\n').trim();
 }
 
+function assistantAnswerNode(content) {
+  const host = document.createElement('div'); host.className = 'fieldpilot-answer';
+  const sectionLabels = new Set(['Main point', 'What to do now', 'What this is based on', 'What still needs checking']);
+  let list = null;
+  cleanAssistantText(content).split('\n').forEach(rawLine => {
+    const line = rawLine.trim();
+    if (!line) { list = null; return; }
+    if (sectionLabels.has(line)) { const heading = document.createElement('h3'); heading.textContent = line; host.append(heading); list = null; return; }
+    if (/^[-•]\s+/.test(line)) { if (!list) { list = document.createElement('ul'); host.append(list); } const item = document.createElement('li'); item.textContent = line.replace(/^[-•]\s+/, ''); list.append(item); return; }
+    const paragraph = document.createElement('p'); paragraph.textContent = line; host.append(paragraph); list = null;
+  });
+  return host;
+}
+
 function messageNode(role, content, meta = {}) {
   const item = document.createElement('section'); item.className = `fieldpilot-message ${role}`;
   const label = document.createElement('strong'); label.textContent = role === 'user' ? 'You' : 'FieldPilot';
-  const body = document.createElement('p'); body.textContent = role === 'assistant' ? cleanAssistantText(content) : content; item.append(label, body);
+  item.append(label);
+  if (role === 'assistant') item.append(assistantAnswerNode(content));
+  else { const body = document.createElement('p'); body.textContent = content; item.append(body); }
   if (meta.executedTools?.length) {
     const details = document.createElement('details'), summary = document.createElement('summary'), list = document.createElement('ul'); summary.textContent = `Scientific tool activity (${meta.executedTools.length})`;
     meta.executedTools.forEach(tool => { const li = document.createElement('li'); li.textContent = `${tool.tool}: ${tool.status} · ${tool.durationMs} ms`; list.append(li); }); details.append(summary, list); item.append(details);

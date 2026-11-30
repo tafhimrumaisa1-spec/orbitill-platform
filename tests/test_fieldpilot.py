@@ -116,6 +116,8 @@ def test_farmer_prompt_rejects_technical_report_format():
     assert "Do not reproduce a technical report" in prompt
     assert "no Markdown table" in prompt
     assert "under 220 words" in prompt
+    assert "Never assign a soil texture class" in prompt
+    assert "Do not recommend adding an amendment" in prompt
 
 
 def test_representative_case_register_has_at_least_twenty_cases():
