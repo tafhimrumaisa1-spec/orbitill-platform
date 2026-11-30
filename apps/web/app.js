@@ -2,13 +2,14 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const editorialRoutes=[['The Challenge','explore.html#challenge'],['How It Works','explore.html#how-it-works'],['Field Stories','explore.html#field-stories'],['The Evidence','explore.html#evidence']];
 document.querySelectorAll('.story-nav a').forEach((link,index)=>{if(editorialRoutes[index]){link.textContent=editorialRoutes[index][0];link.href=editorialRoutes[index][1];}});
 
-// Product calls-to-action enter the working research demonstration. Story
-// chapter links remain local to this editorial page.
-['.experience-link','.hero-copy .glass-link','.rootshift-footer a','.return-actions a:first-child','.ending-copy a[href="#rootshift"]']
-  .forEach(selector => document.querySelector(selector)?.setAttribute('href', 'planner.html'));
-document.querySelector('.evidence-button')?.setAttribute('href', 'planner.html#evidence');
-document.querySelector('.ending-copy a[href="#evidence"]')?.setAttribute('href', 'planner.html#evidence');
-document.querySelector('.return-actions a:last-child')?.setAttribute('href','terralens/index.html');
+// The global product journey begins in the plot Command Center. The fixed
+// Barind scenario remains available as an explicitly labelled research demo.
+['.experience-link','.hero-copy .glass-link','.return-actions a:first-child','.ending-copy .cinematic-button']
+  .forEach(selector => document.querySelector(selector)?.setAttribute('href', 'plot.html'));
+document.querySelector('.rootshift-footer a')?.setAttribute('href', 'planner.html');
+document.querySelector('.evidence-button')?.setAttribute('href', 'explore.html#evidence');
+document.querySelector('.ending-copy a[href="#evidence"]')?.setAttribute('href', 'explore.html#evidence');
+document.querySelector('.return-actions a:last-child')?.setAttribute('href','start.html');
 
 document.querySelector('.back-button')?.addEventListener('click', () => {
   if (history.length > 1) history.back();

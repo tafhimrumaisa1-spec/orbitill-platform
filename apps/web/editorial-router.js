@@ -41,7 +41,7 @@ function navigate(destination){
     'the-challenge':'challenge',challenge:'challenge','how-it-works':'how-it-works',
     'field-stories':'field-stories','the-evidence':'evidence',evidence:'evidence'
   };
-  if(destination==='experience'){location.assign('planner.html');return;}
+  if(destination==='experience'){location.assign('plot.html');return;}
   if(destination==='global'){location.assign('index.html');return;}
   if(map[destination]) location.hash=map[destination];
 }

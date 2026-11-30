@@ -11,7 +11,22 @@ test('editorial router exposes all four top-bar destinations and real experience
     assert.match(html, new RegExp(`data-route="${route}"`));
     assert.match(router, new RegExp(`["']?${route.replace('-','\\-')}`));
   }
-  assert.match(router, /planner\.html/);
+  assert.match(router, /destination==='experience'\)\{location\.assign\('plot\.html'\)/);
+});
+
+test('primary journey opens the global Command Center while preserving the Barind demo', () => {
+  const home = read('apps/web/index.html');
+  const app = read('apps/web/app.js');
+  const explore = read('apps/web/explore.html');
+  const planner = read('apps/web/planner.html');
+  const plot = read('apps/web/plot.html');
+  assert.match(home, /class="nav-glass experience-link" href="plot\.html"/);
+  assert.match(home, /class="glass-link" href="plot\.html">Experience ORBITILL/);
+  assert.match(app, /rootshift-footer a'\)\?\.setAttribute\('href', 'planner\.html'\)/);
+  assert.match(app, /evidence-button'\)\?\.setAttribute\('href', 'explore\.html#evidence'\)/);
+  assert.match(explore, /class="nav-glass experience-link" href="plot\.html"/);
+  assert.match(planner, /href="plot\.html">Command Center/);
+  assert.match(plot, /href="planner\.html">Barind research demo/);
 });
 
 test('How It Works names all eight ORBITILL technologies', () => {
