@@ -29,6 +29,23 @@ class FakeClient:
         return {"choices": [{"message": {"content": "Rain evidence was retrieved. Inspect field moisture before acting."}}]}
 
 
+class RepeatingToolClient:
+    model = "repeating-tool-model"
+
+    def __init__(self):
+        self.tool_lists = []
+
+    def complete(self, messages, tools):
+        self.tool_lists.append(tools)
+        if tools:
+            call_number = len(self.tool_lists)
+            return {"choices": [{"message": {"content": None, "tool_calls": [{
+                "id": f"call-{call_number}", "type": "function",
+                "function": {"name": "get_plot_context", "arguments": "{}"},
+            }]}}]}
+        return {"choices": [{"message": {"content": "The available plot evidence is incomplete; check field soil and management records."}}]}
+
+
 def test_plot_sanitizer_omits_geometry_and_bounds_coordinates():
     result = fieldpilot.sanitize_plot(PLOT)
     assert "geometry" not in result
@@ -78,6 +95,14 @@ def test_tool_loop_returns_activity_and_never_forwards_geometry(monkeypatch):
     assert result["evidenceReferences"][0]["provider"] == "Open-Meteo"
     assert result["model"] == "test-tool-model"
     assert "geometry" not in json.dumps(result)
+
+
+def test_final_iteration_forces_a_grounded_answer_instead_of_tool_loop_failure():
+    client = RepeatingToolClient()
+    result = fieldpilot.chat({"plotContext": PLOT, "messages": [{"role": "user", "content": "What evidence is missing?"}]}, client)
+    assert result["status"] == "completed"
+    assert client.tool_lists[-1] == []
+    assert len(result["executedTools"]) == fieldpilot.MAX_ITERATIONS - 1
 
 
 def test_bangla_mode_changes_system_instruction():
