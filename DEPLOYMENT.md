@@ -40,6 +40,10 @@ Vercel's Python runtime is currently documented as beta. Keep the local server c
 
 The server defaults to `127.0.0.1:8400` and respects injected `HOST` and `PORT` environment variables for hosting.
 
+## FieldPilot on Render
+
+Set `GROQ_API_KEY` as a secret environment variable on the backend Web Service. Set `GROQ_MODEL=llama-3.3-70b-versatile` (or another currently supported Groq tool-calling model after verification). Never expose either variable through static frontend configuration. After redeployment, verify `/api/fieldpilot/status`, then run a plot-scoped chat from `/plot.html`. See [FIELD_PILOT.md](FIELD_PILOT.md) for the bounded live evaluation.
+
 ## Release gates
 
 - Public URL opens World, Bangladesh, USA and RootShift routes.

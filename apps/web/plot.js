@@ -1,4 +1,5 @@
 import {contextFromSelection,savePlotContext,loadPlotContext,deletePlotContext} from './plot-context.js';
+import {mountFieldPilot} from './fieldpilot.js';
 import * as maplibregl from './terralens/vendor/maplibre/maplibre-gl.mjs';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -38,6 +39,7 @@ $('locate-me').onclick=()=>{if(!navigator.geolocation){$('map-status').textConte
 $('search-form').onsubmit=async event=>{event.preventDefault();$('search-results').textContent='Searching…';try{const response=await fetch(`/api/places?q=${encodeURIComponent($('search').value)}`);const data=await response.json();if(!response.ok)throw Error(data.message);$('search-results').replaceChildren();for(const result of data.results){const button=document.createElement('button');button.textContent=[result.name,result.admin1,result.country].filter(Boolean).join(', ');button.onclick=()=>{locate(result.longitude,result.latitude);$('search-results').replaceChildren();};$('search-results').append(button);}if(!data.results.length)$('search-results').textContent='No place found. Try a nearby town or coordinates.';}catch(error){$('search-results').textContent=error.message||'Search unavailable.';}};
 $('analyze').onclick=()=>{try{context=contextFromSelection(selection,$('plot-name').value);savePlotContext(context);showDashboard();}catch(error){$('geometry-status').textContent=error.message;}};
 function showDashboard(){
+  mountFieldPilot(context,()=>({currentCrop:$('current-crop')?.value||'',growthStage:$('growth-stage')?.value||'',irrigationAccess:$('irrigation-access')?.value||''}));
   markers.forEach(marker=>marker.setDraggable(false));
   $('map-status').textContent='Your confirmed plot · regional environmental sampling';
   $('onboarding').hidden=true;$('dashboard').hidden=false;$('plot-map-home').append(document.querySelector('.map-column'));$('field-title').textContent=context.name;$('field-meta').textContent=`${fmt(context.areaHectares,'ha')} · ${context.centroid[1].toFixed(5)}°, ${context.centroid[0].toFixed(5)}° · Saved ${new Date(context.savedAt).toLocaleString()}`;$('terralens-link').href=`terralens/?lat=${context.centroid[1]}&lon=${context.centroid[0]}&plot=1`;requestAnimationFrame(()=>{map.resize();zoomPlot();});analyze();

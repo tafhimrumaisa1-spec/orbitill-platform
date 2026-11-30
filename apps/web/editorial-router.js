@@ -92,8 +92,8 @@ function buildEcosystem(){
     ['05','RootShift','Compares the current pathway with alternatives.'],
     ['06','FutureFields','Recomputes declared hypothetical changes.'],
     ['07','EvidenceLayer','Connects results to sources, assumptions and limits.'],
-    ['08','FieldPilot','Explains supported results; conversational runtime is not included in this release.']
+    ['08','FieldPilot','Uses bounded scientific tool calls to explain the selected plot; live chat requires secure backend Groq configuration.']
   ];
-  section.innerHTML=`<div><p class="eco-kicker">THE INTELLIGENCE ECOSYSTEM / EIGHT DISTINCT RESPONSIBILITIES</p><h2>One decision journey.<br><em>Eight inspectable technologies.</em></h2><div class="ecosystem-grid">${technologies.map(([number,name,copy])=>`<article><span>${number} / SYSTEM</span><h3>${name}</h3><p>${copy}</p></article>`).join('')}</div><p class="ecosystem-note">Module presence does not mean universal readiness. TerraLens now gates geography and capability before the integrated EarthSync, AquaSense and conditional RootShift comparison; SoilBrain remains evidence-gated, and FieldPilot's runnable conversational delivery was not received.</p></div>`;
+  section.innerHTML=`<div><p class="eco-kicker">THE INTELLIGENCE ECOSYSTEM / EIGHT DISTINCT RESPONSIBILITIES</p><h2>One decision journey.<br><em>Eight inspectable technologies.</em></h2><div class="ecosystem-grid">${technologies.map(([number,name,copy])=>`<article><span>${number} / SYSTEM</span><h3>${name}</h3><p>${copy}</p></article>`).join('')}</div><p class="ecosystem-note">Module presence does not mean universal readiness. TerraLens gates geography and capability before integrated EarthSync, AquaSense and conditional RootShift comparison; SoilBrain remains evidence-gated, while FieldPilot is bounded to implemented scientific tools and its configured provider availability.</p></div>`;
   return section;
 }

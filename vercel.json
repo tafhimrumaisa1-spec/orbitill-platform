@@ -12,6 +12,9 @@
     { "source": "/api/health", "destination": "/api/index?route=health" },
     { "source": "/api/regions", "destination": "/api/index?route=regions" },
     { "source": "/api/demo/barind/compare", "destination": "/api/index?route=demo/barind/compare" },
+    { "source": "/api/fieldpilot/:path*", "destination": "/api/index?route=fieldpilot/:path*" },
+    { "source": "/api/environment/:path*", "destination": "/api/index?route=environment/:path*" },
+    { "source": "/api/places", "destination": "/api/index?route=places" },
     { "source": "/api/terralens/:path*", "destination": "/api/index?route=terralens/:path*" }
   ],
   "headers": [

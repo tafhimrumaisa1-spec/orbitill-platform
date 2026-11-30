@@ -8,11 +8,15 @@ from http.server import ThreadingHTTPServer
 import mimetypes
 import os
 from pathlib import Path
+from collections import defaultdict, deque
+from threading import Lock
+import time
 from urllib.parse import parse_qs, urlparse
 
 from .demo_compare import compare_barind_demo
 from . import global_environment
 from .agricultural_insights import agricultural_insights
+from . import fieldpilot
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,6 +29,23 @@ from terralens.types import Insufficiency, Status  # noqa: E402
 
 REGIONS = ROOT / "config" / "regions.json"
 WEB_ROOT = ROOT / "apps" / "web"
+FIELDPILOT_MAX_BODY = 48_000
+FIELDPILOT_RATE_LIMIT = 20
+FIELDPILOT_RATE_WINDOW_SECONDS = 600
+_fieldpilot_requests: dict[str, deque[float]] = defaultdict(deque)
+_fieldpilot_lock = Lock()
+
+
+def _fieldpilot_rate_allowed(client: str) -> bool:
+    now = time.monotonic()
+    with _fieldpilot_lock:
+        requests = _fieldpilot_requests[client]
+        while requests and requests[0] < now - FIELDPILOT_RATE_WINDOW_SECONDS:
+            requests.popleft()
+        if len(requests) >= FIELDPILOT_RATE_LIMIT:
+            return False
+        requests.append(now)
+        return True
 
 
 class Handler(TerraLensHandler):
@@ -58,6 +79,13 @@ class Handler(TerraLensHandler):
         if path == "/api/health":
             self._json(200, {"status": "ok", "service": "orbitill-integration", "version": "0.2.0"})
             return
+        if path == "/api/fieldpilot/status":
+            self._json(200, {
+                "status": "available" if os.environ.get("GROQ_API_KEY", "").strip() else "not_configured",
+                "model": os.environ.get("GROQ_MODEL", fieldpilot.DEFAULT_MODEL).strip() or fieldpilot.DEFAULT_MODEL,
+                "keyExposed": False,
+            })
+            return
         if path == "/api/regions":
             self._json(200, json.loads(REGIONS.read_text(encoding="utf-8")))
             return
@@ -71,6 +99,9 @@ class Handler(TerraLensHandler):
         path = urlparse(self.path).path
         if path == "/api/terralens/field":
             self._terralens_field()
+            return
+        if path == "/api/fieldpilot/chat":
+            self._fieldpilot_chat()
             return
         if path != "/api/demo/barind/compare":
             self._json(404, {"status": "not_found", "path": path})
@@ -87,6 +118,31 @@ class Handler(TerraLensHandler):
             )
         except (ValueError, TypeError, json.JSONDecodeError) as exc:
             self._json(400, {"status": "invalid_request", "message": str(exc)})
+            return
+        self._json(200, result)
+
+    def _fieldpilot_chat(self) -> None:
+        client = self.client_address[0] if self.client_address else "unknown"
+        if not _fieldpilot_rate_allowed(client):
+            self._json(429, {"status": "rate_limited", "message": "FieldPilot has reached its request limit. Wait a few minutes and retry."})
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0 or length > FIELDPILOT_MAX_BODY:
+                self._json(413 if length > FIELDPILOT_MAX_BODY else 400, {"status": "invalid_request", "message": "FieldPilot requires a bounded JSON request body."})
+                return
+            body = json.loads(self.rfile.read(length).decode("utf-8"))
+            if not isinstance(body, dict):
+                raise fieldpilot.FieldPilotError("The request body must be a JSON object.")
+            result = fieldpilot.chat(body)
+        except fieldpilot.FieldPilotError as exc:
+            self._json(exc.status_code, {"status": "unavailable" if exc.status_code >= 500 else "invalid_request", "message": str(exc)})
+            return
+        except (UnicodeDecodeError, json.JSONDecodeError, ValueError, TypeError) as exc:
+            self._json(400, {"status": "invalid_request", "message": str(exc)})
+            return
+        except Exception:
+            self._json(503, {"status": "unavailable", "message": "FieldPilot could not complete this request. No substitute result was generated."})
             return
         self._json(200, result)
 
