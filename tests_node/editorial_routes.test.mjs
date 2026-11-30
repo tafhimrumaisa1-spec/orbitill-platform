@@ -28,3 +28,18 @@ test('audited status language distinguishes integrated and unavailable capabilit
   assert.match(router, /TerraLens:'Integrated region explorer; 175 routing, geometry, API and provenance tests pass/);
   assert.match(router, /bounded scientific tool calls/);
 });
+
+test('guided tour covers the current plot Command Center and bounded FieldPilot flow', () => {
+  const plot = read('apps/web/plot.html');
+  const guide = read('apps/web/orbitill-guide.js');
+  assert.match(plot, /orbitill-guide\.css/);
+  assert.match(plot, /orbitill-guide\.js/);
+  assert.match(guide, /plot:'\/plot\.html'/);
+  for (const anchor of ['#onboarding','#overview','#briefing-anchor','#crops','#soil','#fieldpilot','#terralens-link','#evidence']) {
+    assert.match(guide, new RegExp(anchor.replace('#', '\\#')));
+  }
+  assert.match(guide, /Check again/);
+  assert.match(guide, /invite\.hidden=true/);
+  assert.match(guide, /#dashboard:not\(\[hidden\]\)/);
+  assert.match(guide, /secure backend configuration/);
+});
