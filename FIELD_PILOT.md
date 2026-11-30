@@ -4,13 +4,13 @@ FieldPilot is a bounded conversational layer over existing ORBITILL scientific s
 
 ## Model and secret configuration
 
-The default model identifier is **`llama-3.3-70b-versatile`**. Override it only in the backend environment with `GROQ_MODEL`. The API key is read from `GROQ_API_KEY` by `services/science_api/fieldpilot.py`; it is never returned by the API or included in frontend code.
+The default model identifier is **`qwen/qwen3.8-27b`**. It is a current Groq production model with parallel local tool-calling support, verified against Groq's model and tool-use documentation on 2026-11-29. Override it only in the backend environment with `GROQ_MODEL`, after re-verifying provider support. The API key is read from `GROQ_API_KEY` by `services/science_api/fieldpilot.py`; it is never returned by the API or included in frontend code.
 
 For Render, add these environment variables to the Web Service and redeploy:
 
 ```text
 GROQ_API_KEY=<secret value entered in Render>
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=qwen/qwen3.8-27b
 ```
 
 Do not put the key in `.env.example`, browser storage, JavaScript, a URL, a screenshot or a commit.
@@ -21,7 +21,7 @@ In PowerShell, set the secret only for the current terminal and run the existing
 
 ```powershell
 $env:GROQ_API_KEY = Read-Host 'Groq API key'
-$env:GROQ_MODEL = 'llama-3.3-70b-versatile'
+$env:GROQ_MODEL = 'qwen/qwen3.8-27b'
 .\run_local.ps1
 ```
 

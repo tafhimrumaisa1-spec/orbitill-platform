@@ -3,7 +3,7 @@
 ## Implemented
 
 - Backend-only Groq integration using `GROQ_API_KEY` and configurable `GROQ_MODEL`.
-- Default production model: `llama-3.3-70b-versatile`.
+- Default production model: `qwen/qwen3.8-27b`, verified for parallel local tool use on 2026-11-29.
 - Bounded local-tool loop over ORBITILL weather, forecast, NASA POWER climate, SoilGrids, crop compatibility, water context, monitoring context and evidence metadata.
 - Barind-only RootShift comparison gate; unsupported disaster, drought-prediction and ENSO capabilities are disclosed rather than fabricated.
 - Shared selected-plot context with raw geometry omitted from model requests.
