@@ -110,6 +110,14 @@ def test_bangla_mode_changes_system_instruction():
     assert "Bangla" in prompt
 
 
+def test_farmer_prompt_rejects_technical_report_format():
+    prompt = fieldpilot.system_prompt(fieldpilot.sanitize_plot(PLOT), "en")
+    assert "farmer-facing" in prompt
+    assert "Do not reproduce a technical report" in prompt
+    assert "no Markdown table" in prompt
+    assert "under 220 words" in prompt
+
+
 def test_representative_case_register_has_at_least_twenty_cases():
     cases = json.loads((Path(__file__).parents[1] / "tests" / "fieldpilot_cases.json").read_text(encoding="utf-8"))
     assert len(cases) >= 20

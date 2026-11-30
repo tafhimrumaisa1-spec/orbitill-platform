@@ -58,3 +58,15 @@ test('guided tour covers the current plot Command Center and bounded FieldPilot 
   assert.match(guide, /#dashboard:not\(\[hidden\]\)/);
   assert.match(guide, /secure backend configuration/);
 });
+
+test('plot workspace keeps the Command Center summary separate from module navigation', () => {
+  const plot = read('apps/web/plot.html');
+  const fieldpilot = read('apps/web/fieldpilot.js');
+  for (const name of ['Command Center','FieldPilot','EarthSync','SoilBrain','AquaSense','TerraLens','RootShift','FutureFields','EvidenceLayer']) {
+    assert.match(plot, new RegExp(`>${name}(?:<|&|\\s)`));
+  }
+  assert.doesNotMatch(plot, /<a href="#briefing-anchor">Today &amp; tomorrow<\/a>/);
+  assert.match(plot, /id="command-center-overview"[\s\S]*id="conditions"[\s\S]*id="tomorrow"[\s\S]*id="checks"[\s\S]*id="fieldpilot"[\s\S]*id="fieldpilot-mount"/);
+  assert.match(fieldpilot, /orbitill\.fieldpilot\.v2\./);
+  assert.match(fieldpilot, /cleanAssistantText/);
+});

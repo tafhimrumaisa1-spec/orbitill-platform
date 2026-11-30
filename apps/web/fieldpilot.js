@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const HISTORY_PREFIX = 'orbitill.fieldpilot.v1.';
+const HISTORY_PREFIX = 'orbitill.fieldpilot.v2.';
 let activeController = null;
 let activePlot = null;
 let farmContext = () => ({});
@@ -10,12 +10,12 @@ const questions = {
 };
 
 function installInterface() {
-  if ($('fieldpilot')) return;
+  if ($('fieldpilot-panel')) return;
   const article = document.createElement('article');
-  article.id = 'fieldpilot'; article.className = 'fieldpilot-shell'; article.setAttribute('aria-labelledby', 'fieldpilot-title');
+  article.id = 'fieldpilot-panel'; article.className = 'fieldpilot-shell'; article.setAttribute('aria-labelledby', 'fieldpilot-title');
   article.innerHTML = `<div class="fieldpilot-heading"><div><p class="kicker">FIELDPILOT / EVIDENCE-GROUNDED ASSISTANT</p><h2 id="fieldpilot-title">Ask about this plot</h2><p id="fieldpilot-context" class="small"></p></div><div class="tools"><label class="fieldpilot-language">Language<select id="fieldpilot-language"><option value="en">English</option><option value="bn">বাংলা</option></select></label><button id="fieldpilot-new" class="secondary" type="button">New conversation</button></div></div><div id="fieldpilot-status" class="fieldpilot-status" role="status"></div><div id="fieldpilot-suggestions" class="fieldpilot-suggestions" aria-label="Suggested questions"></div><div id="fieldpilot-messages" class="fieldpilot-messages" aria-live="polite"></div><form id="fieldpilot-form" class="fieldpilot-form"><label for="fieldpilot-input">Your question</label><textarea id="fieldpilot-input" maxlength="2400" rows="3" placeholder="What should I monitor on this plot this week?" required></textarea><div class="fieldpilot-actions"><p class="small">FieldPilot uses allowlisted ORBITILL tools. It does not issue official warnings, chemical prescriptions or guaranteed outcomes.</p><button id="fieldpilot-stop" class="secondary" type="button" hidden>Stop</button><button id="fieldpilot-send" type="submit">Ask FieldPilot</button></div></form>`;
-  document.querySelector('.farm-context').after(article);
-  const link = document.createElement('a'); link.href = '#fieldpilot'; link.textContent = 'FieldPilot assistant'; document.querySelector('.module-nav a')?.after(link);
+  const mount = $('fieldpilot-mount');
+  if (mount) mount.replaceWith(article); else document.querySelector('#command-center-overview')?.after(article);
   $('fieldpilot-form').onsubmit = submitQuestion; $('fieldpilot-stop').onclick = () => activeController?.abort(); $('fieldpilot-new').onclick = clearConversation;
   $('fieldpilot-language').onchange = () => { renderSuggestions(questions[$('fieldpilot-language').value]); renderHistory(); };
 }
@@ -25,10 +25,20 @@ function loadHistory() { try { return JSON.parse(localStorage.getItem(historyKey
 function saveHistory(messages) { localStorage.setItem(historyKey(), JSON.stringify(messages.slice(-12))); }
 function plotPayload() { return {id: activePlot.id, name: activePlot.name, centroid: activePlot.centroid, areaHectares: activePlot.areaHectares, countryCode: activePlot.countryCode, regionId: activePlot.regionId, farmInputs: farmContext()}; }
 
+function cleanAssistantText(content) {
+  return String(content || '')
+    .replace(/\\([*_#|`\[\]])/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/^#{1,6}\s*/gm, '')
+    .replace(/^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?$/gm, '')
+    .replace(/^\|(.+)\|$/gm, (_, row) => row.split('|').map(value => value.trim()).filter(Boolean).join(' — '))
+    .replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function messageNode(role, content, meta = {}) {
   const item = document.createElement('section'); item.className = `fieldpilot-message ${role}`;
   const label = document.createElement('strong'); label.textContent = role === 'user' ? 'You' : 'FieldPilot';
-  const body = document.createElement('p'); body.textContent = content; item.append(label, body);
+  const body = document.createElement('p'); body.textContent = role === 'assistant' ? cleanAssistantText(content) : content; item.append(label, body);
   if (meta.executedTools?.length) {
     const details = document.createElement('details'), summary = document.createElement('summary'), list = document.createElement('ul'); summary.textContent = `Scientific tool activity (${meta.executedTools.length})`;
     meta.executedTools.forEach(tool => { const li = document.createElement('li'); li.textContent = `${tool.tool}: ${tool.status} · ${tool.durationMs} ms`; list.append(li); }); details.append(summary, list); item.append(details);
